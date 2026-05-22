@@ -22,6 +22,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/proyectos', [ProjectController::class, 'index'])->name('projects.index');
     Route::get('/proyectos/crear', [ProjectController::class, 'create'])->name('projects.create');
     Route::post('/proyectos', [ProjectController::class, 'store'])->name('projects.store');
+    Route::get('/proyectos/{project}/editar', [ProjectController::class, 'edit'])->name('projects.edit');
+    Route::put('/proyectos/{project}', [ProjectController::class, 'update'])->name('projects.update');
+    Route::delete('/proyectos/{project}', [ProjectController::class, 'destroy'])->name('projects.destroy');
 });
 
 require __DIR__.'/auth.php';

@@ -33,10 +33,45 @@ class ProjectController extends Controller
         Project::create([
             'name' => $request->name,
             'description' => $request->description,
-            'user_id' => auth()->id(), 
+            'user_id' => auth()->id(),
         ]);
 
         // 3. Redirigimos a la lista
-        return redirect()->route('projects.index');
+        return redirect()->route('projects.index')->with('success', 'Proyecto creado correctamente.');
+    }
+    // Mostrar el formulario de edición
+    public function edit(Project $project)
+    {
+        // Seguridad: Si el proyecto no es tuyo, patada a la calle (Error 403)
+        if ($project->user_id !== auth()->id()) abort(403);
+
+        return view('projects.edit', compact('project'));
+    }
+
+    // Guardar los cambios editados
+    public function update(Request $request, Project $project)
+    {
+        if ($project->user_id !== auth()->id()) abort(403);
+
+        $request->validate([
+            'name' => 'required|string|max:255',
+        ]);
+
+        $project->update([
+            'name' => $request->name,
+            'description' => $request->description,
+        ]);
+
+        return redirect()->route('projects.index')->with('success', 'Proyecto actualizado con éxito.');
+    }
+
+    // Borrar el proyecto
+    public function destroy(Project $project)
+    {
+        if ($project->user_id !== auth()->id()) abort(403);
+
+        $project->delete();
+
+        return redirect()->route('projects.index')->with('success', 'Proyecto eliminado para siempre.');
     }
 }
